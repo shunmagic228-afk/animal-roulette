@@ -1,4 +1,4 @@
-const C='animal-roulette-v10';
+const C='animal-roulette-v11';
 const ASSETS=['./','index.html','style.css','app.js','animals.js','manifest.json','icon-180.png','icon-512.png',
  'images/rabbit.webp','images/giraffe.webp','images/bear-single.webp','images/bear-three.webp','images/koala.webp','images/elephant.webp','images/panda.webp','images/lion-family.webp','images/dog.webp','images/fox.webp','images/penguin.webp','images/cat.webp','images/sheep.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
