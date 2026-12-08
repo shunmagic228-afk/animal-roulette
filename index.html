@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ルーレット">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>動物ルーレット</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="wheel"></div>
+
+  <button id="gearBtn" class="corner left" aria-label="設定">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-width="3.6" stroke-dasharray="3.1 2.35"/><circle cx="12" cy="12" r="6.2"/></svg>
+  </button>
+
+  <button id="forceBtn" class="corner right" aria-label="リセット">
+    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.500h-4.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <i id="forceDot"></i>
+  </button>
+
+  <div id="settings" hidden>
+    <div class="panel">
+      <h1>設定</h1>
+      <h2>ルーレットに出すくま</h2>
+      <div id="bearSel"><button data-bear="bear-single">くま1匹</button><button data-bear="bear-three">くま3匹</button></div>
+      <h2>フォース対象</h2>
+      <div id="grid"></div>
+      <h2>発動フリック速度</h2>
+      <div class="row">
+        <input type="range" id="thr" min="200" max="3500" step="50">
+        <output id="thrOut"></output>
+      </div>
+      <p class="hint">小さいほど軽いフリックでフォースが発動します。<br>直前のフリック速度：<b id="lastSpeed">―</b> px/秒</p>
+      <button id="closeBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+<script src="animals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
